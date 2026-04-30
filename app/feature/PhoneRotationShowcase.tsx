@@ -201,19 +201,6 @@ export default function PhoneRotationShowcase() {
               ))}
             </ul>
 
-            {/* Feature list pills */}
-            <div className={styles.featurePills}>
-              {videoShowcases.map((v, i) => (
-                <button
-                  key={v.label}
-                  className={`${styles.featurePill} ${i === activeIndex ? styles.featurePillActive : ""}`}
-                  onClick={() => handleTabSelect(i)}
-                >
-                  {v.label}
-                </button>
-              ))}
-            </div>
-
             {/* Animated SVG stats strip */}
             <div className={`${styles.animStrip} ${animVariantClass}`} aria-hidden="true">
               {/* Modules */}

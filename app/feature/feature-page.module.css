@@ -547,15 +547,94 @@
   }
 
   .playerMeta {
-    padding: 28px 24px;
+    padding: 24px 18px;
+    gap: 20px;
   }
 
   .playerTitle {
-    font-size: 26px;
+    font-size: 24px;
+  }
+
+  .playerDesc {
+    font-size: 14px;
+  }
+
+  .playerValueBox {
+    padding: 14px 16px;
   }
 
   .thumbGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .animStrip {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .animDivider {
+    display: none;
+  }
+
+  .animNum {
+    font-size: 18px;
+  }
+
+  .animLbl {
+    font-size: 10px;
+  }
+
+  .animIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .featureHero {
+    padding-bottom: 32px;
+  }
+
+  .topFeatureList {
+    margin-top: 16px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 28px;
+  }
+
+  .playerVisual {
+    min-height: 360px;
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tabBtn {
+    padding: 8px 12px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .tabIndex {
+    display: none;
+  }
+
+  .thumbGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .playerMeta {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .playerTitle {
+    font-size: 21px;
+  }
+
+  .highlightItem {
+    font-size: 13px;
   }
 }
 

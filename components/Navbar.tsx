@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
     { label: "Home", href: "/" },
@@ -24,7 +26,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="wrap navbar-inner">
-        <Link href="/" className="brand">
+        <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
           <span className="brand-logo">
             <Image src="/logo.jpeg" alt="xyz" width={44} height={44} priority />
           </span>
@@ -55,9 +57,43 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-end">
-          <Link href="/contact" className="btn btn-primary">Request Demo</Link>
+          <Link href="/contact" className="btn btn-primary nav-cta">Request Demo</Link>
+          <button
+            className={`hamburger${menuOpen ? " ham-open" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            <span className="ham-lines">
+              <span className="ham-line ham-line-a" />
+              <span className="ham-line ham-line-b" />
+            </span>
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav className="mobile-menu" aria-label="Mobile navigation">
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            if (active) {
+              return (
+                <span key={item.href} className="mobile-link mobile-link-active" aria-current="page">
+                  {item.label}
+                </span>
+              );
+            }
+            return (
+              <Link key={item.href} href={item.href} className="mobile-link" onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link href="/contact" className="btn btn-primary mobile-menu-cta" onClick={() => setMenuOpen(false)}>
+            Request Demo
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }
