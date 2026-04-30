@@ -1,0 +1,303 @@
+﻿/* â”€â”€â”€ Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.page {
+  min-height: 100vh;
+}
+
+/* â”€â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 80px;
+  background: linear-gradient(135deg, var(--ink-night-1) 0%, var(--ink-night-2) 48%, var(--ink-night-3) 100%);
+}
+
+.heroBlobA {
+  position: absolute;
+  top: -25%;
+  right: -6%;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 34%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.heroBlobB {
+  position: absolute;
+  bottom: -40%;
+  left: 6%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--green) 22%, transparent), transparent 62%);
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.heroLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(143, 185, 245, 0.14);
+  border: 1px solid rgba(143, 185, 245, 0.28);
+  color: var(--blue-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.heroLabel::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 28%, transparent);
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  font-size: clamp(38px, 5.5vw, 68px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--ink-inverse);
+}
+
+.heroAccent {
+  background: linear-gradient(118deg, var(--blue-glow) 10%, var(--green-glow) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroLead {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.72;
+  color: rgba(143, 185, 245, 0.82);
+  max-width: 620px;
+}
+
+/* â”€â”€â”€ Body layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.body {
+  padding: 80px 0 100px;
+}
+
+.bodyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* â”€â”€â”€ Form card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.formCard {
+  background: var(--white);
+  border-radius: 28px;
+  border: 1px solid rgba(217, 227, 242, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 20px 50px rgba(15, 23, 42, 0.09);
+  padding: 44px 42px 48px;
+}
+
+.formTitle {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.22;
+}
+
+.formDesc {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body);
+  margin-bottom: 32px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(217, 227, 242, 0.9);
+  background: var(--surface-base);
+  font-size: 15px;
+  color: var(--ink);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.input:focus {
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.65;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 15px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 14px;
+  margin-top: 4px;
+}
+
+/* â”€â”€â”€ Contact details sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detailCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--white);
+  border: 1px solid rgba(217, 227, 242, 0.88);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.detailCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+}
+
+.detailIcon {
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detailLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.detailValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+a.detailValue:hover {
+  color: var(--blue);
+}
+
+/* Demo CTA card */
+.demoCta {
+  margin-top: 8px;
+  padding: 28px 26px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--ink-night-1) 0%, var(--ink-night-2) 55%, var(--ink-night-4) 100%);
+  border: 1px solid rgba(143, 185, 245, 0.18);
+  box-shadow: 0 20px 50px rgba(8, 13, 24, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.demoCtaTitle {
+  font-size: 18px;
+  font-weight: 750;
+  color: var(--ink-inverse);
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+}
+
+.demoCtaDesc {
+  font-size: 14px;
+  line-height: 1.68;
+  color: rgba(143, 185, 245, 0.78);
+}
+
+/* â”€â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+@media (max-width: 960px) {
+  .bodyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .formCard {
+    padding: 32px 26px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 64px 0 58px;
+  }
+
+  .formCard {
+    padding: 26px 20px 30px;
+    border-radius: 20px;
+  }
+
+  .body {
+    padding: 56px 0 72px;
+  }
+}
+
+
+
+
