@@ -83,6 +83,7 @@ export default function Navbar() {
                 </span>
               );
             }
+            
             return (
               <Link key={item.href} href={item.href} className="mobile-link" onClick={() => setMenuOpen(false)}>
                 {item.label}
