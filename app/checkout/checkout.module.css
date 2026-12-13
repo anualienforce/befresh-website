@@ -1,0 +1,18 @@
+.header {
+  padding-block: clamp(40px, 6vw, 64px);
+  background: var(--blue);
+  color: #fff;
+}
+
+.headerInner {
+  position: relative;
+}
+
+.title {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.body {
+  padding-block: 40px 96px;
+  min-height: 50vh;
+}

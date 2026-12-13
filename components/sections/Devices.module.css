@@ -1,0 +1,147 @@
+.section {
+  background: var(--blue);
+  color: #fff;
+}
+
+.title {
+  color: #fff;
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(320px, 100%);
+  margin-top: 40px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius);
+}
+
+.indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 4px;
+  background: #fff;
+  transition: transform 0.35s var(--ease);
+}
+
+.tab {
+  position: relative;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--blue);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.heading {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.025em;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.points svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--green-soft);
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 64px;
+  padding-inline: 4%;
+}
+
+.windows .figure:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Each screenshot slides up in turn whenever the device is switched. */
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  animation: enter 0.7s var(--ease) both;
+}
+
+.figure figcaption {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .phones {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .windows {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure {
+    animation: none;
+  }
+
+  .indicator {
+    transition: none;
+  }
+}

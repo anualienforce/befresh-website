@@ -1,0 +1,69 @@
+/* Every measurement is in cqw (a percentage of the laptop's width). */
+.laptop {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.lid {
+  position: relative;
+  padding: 1.5cqw 1.4cqw 1.7cqw;
+  border-radius: 2cqw 2cqw 0 0;
+  background: #0d0f12;
+  box-shadow: inset 0 0 0 0.3cqw #3b4048, 0 0 0 0.25cqw #aab0b8;
+}
+
+.camera {
+  position: absolute;
+  top: 0.55cqw;
+  left: 50%;
+  width: 0.6cqw;
+  height: 0.6cqw;
+  margin-left: -0.3cqw;
+  border-radius: 50%;
+  background: #262b32;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 1580 / 889;
+  overflow: hidden;
+  border-radius: 0.5cqw;
+  background: #000;
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.image[data-active="true"] {
+  opacity: 1;
+}
+
+/* The base is wider than the lid, with a thumb notch cut into its front edge. */
+.base {
+  position: relative;
+  height: 2.2cqw;
+  margin-inline: -6cqw;
+  border-radius: 0 0 3cqw 3cqw / 0 0 1.8cqw 1.8cqw;
+  background: linear-gradient(#e3e6eb, #b4b9c2);
+  box-shadow: 0 3cqw 5cqw -2cqw rgba(0, 0, 0, 0.5);
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14cqw;
+  height: 0.9cqw;
+  transform: translateX(-50%);
+  border-radius: 0 0 1.2cqw 1.2cqw;
+  background: #98a0aa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

@@ -2,96 +2,61 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { navLinks, site } from "@/config/site";
+import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Features", href: "/feature" },
-    { label: "How It Works", href: "/how-it-works-flow" },
-    { label: "About", href: "/aboutus" },
-    { label: "Contact", href: "/contact" },
-  ] as const;
-
-  const isActive = (href: (typeof navItems)[number]["href"]) => {
-    if (href === "/") return pathname === "/";
-    if (href === "/aboutus") return pathname === "/aboutus" || pathname === "/about";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <header className="navbar">
-      <div className="wrap navbar-inner">
-        <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-logo">
-            <Image src="/logo.jpeg" alt="xyz" width={44} height={44} priority />
-          </span>
-          <span>
-            <p className="brand-name">xyz</p>
-            <p className="brand-tag">Fruit import platform</p>
-          </span>
+    <header className={styles.header}>
+      <div className={`container ${styles.bar}`}>
+        <Link href="/" className={styles.brand} onClick={close}>
+          <Image src="/logo.jpeg" alt="" width={36} height={36} priority />
+          <span>{site.name}</span>
         </Link>
 
-        <nav className="nav-links" aria-label="Primary">
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-
-            if (active) {
-              return (
-                <span key={item.href} className="nav-link nav-link-active" aria-current="page">
-                  {item.label}
-                </span>
-              );
-            }
-
-            return (
-              <Link key={item.href} href={item.href} className="nav-link">
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className={styles.links} aria-label="Primary">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={styles.link}
+              aria-current={pathname === link.href ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="nav-end">
-          <Link href="/contact" className="btn btn-primary nav-cta">Request Demo</Link>
-          <button
-            className={`hamburger${menuOpen ? " ham-open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            <span className="ham-lines">
-              <span className="ham-line ham-line-a" />
-              <span className="ham-line ham-line-b" />
-            </span>
-          </button>
-        </div>
+        <Link href="/pricing" className={`btn btn-primary ${styles.buy}`}>
+          Buy now
+        </Link>
+
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
 
-      {menuOpen && (
-        <nav className="mobile-menu" aria-label="Mobile navigation">
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-            if (active) {
-              return (
-                <span key={item.href} className="mobile-link mobile-link-active" aria-current="page">
-                  {item.label}
-                </span>
-              );
-            }
-            
-            return (
-              <Link key={item.href} href={item.href} className="mobile-link" onClick={() => setMenuOpen(false)}>
-                {item.label}
-              </Link>
-            );
-          })}
-          <Link href="/contact" className="btn btn-primary mobile-menu-cta" onClick={() => setMenuOpen(false)}>
-            Request Demo
+      {open && (
+        <nav id="mobile-menu" className={styles.mobile} aria-label="Mobile">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} onClick={close}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/pricing" className="btn btn-primary" onClick={close}>
+            Buy now
           </Link>
         </nav>
       )}

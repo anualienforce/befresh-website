@@ -1,0 +1,25 @@
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders inside the mask. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word > span {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.95s var(--ease);
+}
+
+[data-shown="true"] .word > span {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    transform: none;
+    transition: none;
+  }
+}

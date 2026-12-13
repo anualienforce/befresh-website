@@ -1,0 +1,33 @@
+.reveal {
+  opacity: 0;
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+
+.up {
+  transform: translateY(28px);
+}
+
+.left {
+  transform: translateX(-36px);
+}
+
+.right {
+  transform: translateX(36px);
+}
+
+.fade {
+  transform: none;
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

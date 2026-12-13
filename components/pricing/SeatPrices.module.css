@@ -1,0 +1,79 @@
+.wrap {
+  margin-top: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 960px;
+}
+
+.slot {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 24px 48px -32px rgba(15, 23, 42, 0.3);
+}
+
+.name {
+  font-size: 26px;
+}
+
+.audience {
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+
+.price {
+  margin-top: 24px;
+  color: var(--ink-3);
+}
+
+.amount {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.limit {
+  margin-top: 8px;
+  min-height: 1.6em;
+  color: var(--green);
+}
+
+.buy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 960px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.buy a {
+  align-self: flex-start;
+}
