@@ -1,0 +1,103 @@
+.section {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+
+.title {
+  max-width: none;
+}
+
+.viewport {
+  overflow-x: auto;
+  margin-top: 40px;
+}
+
+.track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  margin: 0;
+  padding: 0 max(20px, (100vw - 1200px) / 2);
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 80vw);
+  min-height: 420px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.card:nth-child(3n + 2) {
+  border-color: transparent;
+  background: linear-gradient(160deg, var(--blue), var(--navy));
+  color: #fff;
+}
+
+.card > span {
+  color: var(--green);
+}
+
+.card h3 {
+  margin-top: 40px;
+  font-size: 32px;
+  letter-spacing: -0.035em;
+}
+
+.card p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.card ul {
+  margin: auto 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+
+.card ul li {
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card:nth-child(3n + 2) p {
+  color: #b7c6ea;
+}
+
+.card:nth-child(3n + 2) > span {
+  color: var(--green-soft);
+}
+
+.card:nth-child(3n + 2) ul li {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    padding-block: 0;
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 72px;
+  }
+
+  .viewport {
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .card {
+    min-height: min(420px, 52vh);
+  }
+}

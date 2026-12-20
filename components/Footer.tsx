@@ -13,7 +13,8 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className={styles.links} aria-label="Footer">
+        <nav className={styles.column} aria-label="Footer">
+          <p className={styles.heading}>Product</p>
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
@@ -21,11 +22,16 @@ export default function Footer() {
           ))}
         </nav>
 
-        <div className={styles.contact}>
+        <div className={styles.column}>
+          <p className={styles.heading}>Talk to us</p>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.phoneHref}>{site.phone}</a>
         </div>
       </div>
+
+      <p className={styles.wordmark} aria-hidden="true">
+        pomario
+      </p>
 
       <div className={`container ${styles.legal}`}>
         © {new Date().getFullYear()} {site.name}. All rights reserved. Photos via Pexels.

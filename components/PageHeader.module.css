@@ -1,0 +1,55 @@
+.wrap {
+  padding: 12px 12px 0;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 104px) 20px clamp(112px, 13vw, 176px);
+  border-radius: var(--radius-lg);
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+}
+
+.photo {
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0.45;
+  mix-blend-mode: luminosity;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 70% at 85% 100%, rgba(85, 137, 40, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(2, 60, 163, 0.85), rgba(6, 19, 47, 0.85));
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  max-width: 14ch;
+  margin-inline: auto;
+  font-size: clamp(44px, 7.4vw, 104px);
+}
+
+.lead {
+  max-width: 52ch;
+  margin: 24px auto 0;
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: rgba(255, 255, 255, 0.84);
+}

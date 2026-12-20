@@ -8,9 +8,9 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { label: "Story", href: "/#story" },
+  { label: "How it works", href: "/#journey" },
   { label: "Features", href: "/#features" },
-  { label: "Devices", href: "/#devices" },
   { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ] as const;

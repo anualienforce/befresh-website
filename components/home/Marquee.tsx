@@ -1,4 +1,4 @@
-import styles from "./Ticker.module.css";
+import styles from "./Marquee.module.css";
 
 // Fruit names used in the app's catalogue and market screens.
 const fruits = [
@@ -14,7 +14,7 @@ const fruits = [
   "Grapes",
 ] as const;
 
-export default function Ticker() {
+export default function Marquee() {
   // The list is rendered twice so the loop can scroll by exactly half its width.
   return (
     <div className={styles.ticker} aria-hidden="true">
@@ -22,7 +22,7 @@ export default function Ticker() {
         {[0, 1].map((copy) => (
           <ul key={copy} className={styles.list}>
             {fruits.map((fruit) => (
-              <li key={fruit} className="mono">
+              <li key={fruit}>
                 {fruit}
               </li>
             ))}

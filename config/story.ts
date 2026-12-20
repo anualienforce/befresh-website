@@ -30,29 +30,13 @@ interface Photo {
   position?: string;
 }
 
-/** A crop of the phone screenshot, shown on small screens where the pinned devices are hidden. */
-interface Inline {
-  src: string;
-  alt: string;
-  size: { width: number; height: number };
-  box: { x: number; y: number; width: number; height: number };
-}
-
 export interface Chapter {
   title: string;
   text: string;
   /** Real sections of the app this chapter covers. */
   where: string;
   photo?: Photo;
-  inline: Inline;
 }
-
-const phone = { width: 1080, height: 2202 };
-
-export const storyIntro = {
-  title: "Follow one container of apples through the app",
-  lead: "Afghan Gala Apples, from the day the arrival is planned to the day the bill goes out.",
-};
 
 // Chapter i is shown with laptopScreens[i] and phoneScreens[i].
 export const chapters: readonly Chapter[] = [
@@ -67,16 +51,10 @@ export const chapters: readonly Chapter[] = [
       height: 1038,
       aspect: "3 / 2",
     },
-    inline: {
-      src: phoneScreens[0].src,
-      alt: phoneScreens[0].alt,
-      size: phone,
-      box: { x: 0, y: 0, width: 1080, height: 1350 },
-    },
   },
   {
     title: "The container arrives",
-    text: "When it lands, open Check Arrivals. Pick a week, a month or a year, switch between USD and INR, and see what is coming in. Customs duty, shipping lines and the landed calculator are one tap away on the same Home screen.",
+    text: "When it lands, open Check Arrivals. Pick a week, a month or a year, switch between USD and INR, and see what is coming in. Customs duty and the landed calculator are one tap away on the same Home screen.",
     where: "Check Arrivals, Customs Duty, Landed Calculator",
     photo: {
       src: "/photos/port.webp",
@@ -86,23 +64,11 @@ export const chapters: readonly Chapter[] = [
       aspect: "4 / 3",
       position: "50% 38%",
     },
-    inline: {
-      src: phoneScreens[1].src,
-      alt: phoneScreens[1].alt,
-      size: phone,
-      box: { x: 0, y: 0, width: 1080, height: 1050 },
-    },
   },
   {
     title: "It goes into cold storage",
     text: "Total boxes, crossing boxes, inward boxes and the inward date go into Calculate Cold Charges, which works out what the storage costs. The cost of holding stock becomes a number and not a guess.",
     where: "Cold Storage",
-    inline: {
-      src: phoneScreens[2].src,
-      alt: phoneScreens[2].alt,
-      size: phone,
-      box: { x: 0, y: 0, width: 1080, height: 1500 },
-    },
   },
   {
     title: "The market opens",
@@ -114,12 +80,6 @@ export const chapters: readonly Chapter[] = [
       width: 1400,
       height: 1050,
       aspect: "4 / 3",
-    },
-    inline: {
-      src: phoneScreens[3].src,
-      alt: phoneScreens[3].alt,
-      size: phone,
-      box: { x: 0, y: 0, width: 1080, height: 1000 },
     },
   },
   {
@@ -133,12 +93,6 @@ export const chapters: readonly Chapter[] = [
       height: 934,
       aspect: "3 / 2",
       position: "50% 30%",
-    },
-    inline: {
-      src: phoneScreens[4].src,
-      alt: phoneScreens[4].alt,
-      size: phone,
-      box: { x: 0, y: 0, width: 1080, height: 1000 },
     },
   },
 ];

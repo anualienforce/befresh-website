@@ -1,22 +1,21 @@
+/* A floating rounded bar that stays with the reader. */
 .header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: var(--card);
-  border-bottom: 1px solid var(--line);
+  z-index: 30;
+  padding: 12px 12px 0;
 }
 
-/* A thin line that fills as the page is scrolled (browsers without scroll-driven animation skip it). */
+/* A thin line across the top that fills as the page is scrolled. */
 @supports (animation-timeline: scroll()) {
-  .header::after {
+  .header::before {
     content: "";
-    position: absolute;
+    position: fixed;
+    top: 0;
     left: 0;
     right: 0;
-    bottom: -1px;
     height: 3px;
     background: var(--green);
-    transform: scaleX(0);
     transform-origin: left;
     animation: progress linear both;
     animation-timeline: scroll(root);
@@ -24,8 +23,8 @@
 }
 
 @keyframes progress {
-  to {
-    transform: scaleX(1);
+  from {
+    transform: scaleX(0);
   }
 }
 
@@ -33,45 +32,43 @@
   display: flex;
   align-items: center;
   gap: 32px;
+  width: min(1040px, 100%);
   height: 64px;
+  margin-inline: auto;
+  padding: 0 10px 0 18px;
+  border: 1px solid rgba(2, 60, 163, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 40px -28px rgba(6, 19, 47, 0.5);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--blue);
+  white-space: nowrap;
+}
+
+.brand img {
+  border-radius: 50%;
 }
 
 .links {
   display: flex;
-  gap: 28px;
+  gap: 24px;
   margin-left: auto;
 }
 
 .link {
-  position: relative;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink-2);
+  white-space: nowrap;
   transition: color 0.15s;
-}
-
-/* The underline draws in from the left on hover. */
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 2px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease);
 }
 
 .link:hover,
@@ -79,24 +76,20 @@
   color: var(--blue);
 }
 
-.link:hover::after,
-.link[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
 .bar .buy {
-  height: 40px;
-  padding-inline: 18px;
+  height: 44px;
+  padding-inline: 20px;
+  white-space: nowrap;
 }
 
 .menuButton {
   display: none;
   margin-left: auto;
-  padding: 8px 0;
+  padding: 8px 12px;
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--blue);
   cursor: pointer;
 }
@@ -104,30 +97,27 @@
 .mobile {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  margin-top: 8px;
   padding: 8px 20px 20px;
-  border-top: 1px solid var(--line);
-  animation: drop 0.25s var(--ease);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 30px 50px -30px rgba(6, 19, 47, 0.5);
 }
 
-.mobile a:not(.btn) {
+.mobile a:not(.mobileButton) {
   padding: 12px 0;
-  font-weight: 500;
+  font-weight: 600;
   border-bottom: 1px solid var(--line);
 }
 
-.mobile .btn {
+.mobile a:last-child {
+  border-bottom: 0;
   margin-top: 12px;
+  color: #fff;
 }
 
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   .links,
   .bar .buy {
     display: none;
@@ -138,14 +128,8 @@
   }
 }
 
-@media (min-width: 761px) {
+@media (min-width: 921px) {
   .mobile {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile {
-    animation: none;
   }
 }

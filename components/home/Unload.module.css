@@ -1,0 +1,200 @@
+/* The tall section is the scroll distance; the panel stays in view while it passes. */
+.section {
+  height: 760vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 88px 12px 12px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(80% 90% at 60% 20%, var(--blue), var(--navy) 70%);
+  color: #fff;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A pulsing marker on the thing the app is helping with. */
+.pin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.pin span {
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--green-soft);
+  border-radius: 50%;
+  animation: ping 0.66s ease-out 3;
+  opacity: 0;
+}
+
+@keyframes ping {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+.callout {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: min(290px, calc(100% - 32px));
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  transform-origin: top left;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  animation: spotlight 2s var(--ease);
+}
+
+/* Two seconds of emphasis: pops forward, glows green, then settles. */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    border-color: var(--green);
+  }
+  15%,
+  75% {
+    opacity: 1;
+    transform: scale(var(--pop, 1.05));
+    border-color: var(--green);
+    box-shadow: 0 0 0 5px rgba(185, 217, 154, 0.45), 0 0 36px rgba(185, 217, 154, 0.55);
+  }
+  100% {
+    transform: none;
+    border-color: transparent;
+  }
+}
+
+.helps {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.callout h3 {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.tool {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.text {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.steps {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 48px 24px 20px;
+  list-style: none;
+  background: linear-gradient(transparent, rgba(6, 19, 47, 0.92) 55%);
+}
+
+.steps li {
+  padding-top: 12px;
+  border-top: 3px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.steps li[data-done="true"] {
+  border-color: var(--green-soft);
+}
+
+.steps li[data-active="true"] {
+  color: #fff;
+}
+
+/* On narrow screens the message sits at the bottom and the step names become bars. */
+@media (max-width: 800px) {
+  .callout {
+    top: auto;
+    bottom: 34px;
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 12px 14px;
+    transform-origin: bottom center;
+    --pop: 1.02;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .steps {
+    gap: 6px;
+    padding: 0 16px 16px;
+    background: none;
+  }
+
+  .steps li {
+    padding-top: 0;
+    font-size: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+  }
+
+  .sticky {
+    position: static;
+  }
+
+  .callout,
+  .pin span {
+    animation: none;
+  }
+}

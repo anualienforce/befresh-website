@@ -1,0 +1,108 @@
+.lead {
+  max-width: 56ch;
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.card h3 {
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+
+.card > p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+/* The phone runs off the bottom of its card. */
+.phone {
+  width: min(260px, 70%);
+  margin: 32px auto -190px;
+}
+
+.dark {
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--blue), var(--navy));
+  color: #fff;
+}
+
+.card.dark > p {
+  color: #b7c6ea;
+}
+
+.ranks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 32px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.ranks li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ranks span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  font-weight: 700;
+}
+
+.ranks i {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease);
+}
+
+.card[data-shown="true"] .ranks i {
+  transform: scaleX(1);
+}
+
+.card > p.note {
+  margin-top: auto;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ranks i {
+    transform: none;
+    transition: none;
+  }
+}

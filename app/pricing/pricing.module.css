@@ -1,38 +1,47 @@
-.header {
-  position: relative;
-  overflow: hidden;
-  padding-block: clamp(64px, 9vw, 104px);
-  background: var(--blue);
-  color: #fff;
-}
-
-.stripes {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 0 3px,
-    transparent 3px 24px
-  );
-  mask-image: linear-gradient(90deg, transparent 30%, #000 90%);
-}
-
-.headerInner {
-  position: relative;
-}
-
-.title {
-  font-size: clamp(40px, 6vw, 72px);
-}
-
-.lead {
-  margin-top: 20px;
-  max-width: 46ch;
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* The cards sit fully below the blue band, on the page background. */
+/* The price cards ride up over the bottom of the header panel. */
 .plans {
-  padding-block: 8px 96px;
+  position: relative;
+  margin-top: clamp(-112px, -8vw, -72px);
+}
+
+.included {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.item svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green);
+}
+
+@media (max-width: 860px) {
+  .included {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
 }

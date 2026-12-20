@@ -1,101 +1,127 @@
-.section {
-  padding-block: clamp(64px, 9vw, 120px);
+.cards {
+  position: relative;
+  margin-top: clamp(-112px, -8vw, -72px);
 }
 
-.grid {
+.pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  align-items: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.title {
-  font-size: clamp(40px, 6vw, 72px);
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(24px, 3.5vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 30px 50px -36px rgba(6, 19, 47, 0.45);
+  transition: transform 0.3s var(--ease);
 }
 
-.lead {
-  margin-top: 24px;
-  max-width: 44ch;
-  font-size: 18px;
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card span {
+  font-weight: 600;
   color: var(--ink-2);
 }
 
-.list {
-  margin: 0;
-}
-
-/* Each row is ruled; the rules draw in from the left once the block appears. */
-.row {
-  position: relative;
-  padding-block: 24px;
-}
-
-.row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.2s var(--ease) 0.3s;
-}
-
-.row:last-child::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.2s var(--ease) 0.6s;
-}
-
-.details[data-shown="true"] .row::before,
-.details[data-shown="true"] .row:last-child::after {
-  transform: scaleX(1);
-}
-
-.row dt {
-  color: var(--ink-3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.row dd {
-  margin: 6px 0 0;
-}
-
-.row a {
-  font-size: clamp(22px, 2.8vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.card strong {
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
-  background: linear-gradient(var(--blue), var(--blue)) left bottom / 0 2px no-repeat;
-  transition: background-size 0.3s var(--ease), color 0.2s;
 }
 
-.row a:hover {
+.card svg {
+  align-self: flex-end;
+  margin-top: 28px;
   color: var(--blue);
-  background-size: 100% 2px;
 }
 
-@media (max-width: 860px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+.dark {
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--blue), var(--navy));
+  color: #fff;
+}
+
+.card.dark span {
+  color: #b7c6ea;
+}
+
+.card.dark svg {
+  color: var(--green-soft);
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot,
+.topic {
+  height: 100%;
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.topic h3 {
+  font-size: 22px;
+}
+
+.topic p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.topic svg {
+  margin-top: auto;
+  align-self: flex-end;
+  color: var(--blue);
+}
+
+.topic:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.topic:hover p,
+.topic:hover svg {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .row::before,
-  .row:last-child::after {
-    transform: scaleX(1);
-    transition: none;
+@media (max-width: 720px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .topics {
+    grid-template-columns: 1fr;
   }
 }

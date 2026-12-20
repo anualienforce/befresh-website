@@ -27,6 +27,17 @@ interface Opened {
   /** Seats due for renewal, and when each ends (the ones renewed first come first). */
   renewable: { windows: number; android: number; seats: { deviceType: "windows" | "android"; endsAt: string }[] };
   maskedEmail: string | null;
+  /** Set for a courier payment, which has none of the seat fields above. */
+  courier?: CourierCharge;
+  /** Set for a CHA fee, which the app alone can start. */
+  cha?: { code: string; amountPaise: number };
+}
+
+interface CourierCharge {
+  /** The amount set for this account; null when the person types it. */
+  amountPaise: number | null;
+  minPaise: number;
+  maxPaise: number;
 }
 
 interface OrderReply {
@@ -73,11 +84,16 @@ function signInMessage(e: unknown): string {
 export default function CheckoutFlow() {
   const params = useSearchParams();
   const fromApp = params.get("src") === "windows";
+  // A CHA fee is only ever started by the app's link: nothing on the website offers it.
+  const [cha] = useState(() => (params.get("for") === "cha" ? { code: params.get("r") ?? "", chaUid: params.get("c") ?? "" } : null));
+  // The app's links already say what is being paid; someone who came to the website picks here.
+  const canSwitch = !params.get("src") && !cha;
+  const [courier, setCourier] = useState(() => params.get("for") === "courier");
 
   // One id for this payment from the first tap in the app: it is the key of the payment record and
   // appears in every server log line, so a problem can be traced end to end.
   // (This part of the page is drawn in the browser only, so a random id here cannot differ from the server's.)
-  const [traceId] = useState(() => {
+  const [traceId, setTraceId] = useState(() => {
     const given = params.get("t");
     return given && TRACE.test(given) ? given : crypto.randomUUID();
   });
@@ -97,6 +113,7 @@ export default function CheckoutFlow() {
   const [android, setAndroid] = useState(1);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [failReason, setFailReason] = useState<string | null>(null);
+  const [typed, setTyped] = useState("");
   const confirmStarted = useRef(0);
 
   const api = useCallback(
@@ -170,20 +187,37 @@ export default function CheckoutFlow() {
   };
 
   /** Starts (or finds) this payment on the server. */
-  const openPayment = async () => {
+  const openPayment = async (id: string = traceId, forCourier: boolean = courier) => {
     setStage("loading");
-    const r = await api<Opened>("openCheckout", { traceId, src: fromApp ? "windows" : "web" });
+    const purpose = cha ? { purpose: "cha", ...cha } : forCourier ? { purpose: "courier" } : {};
+    const r = await api<Opened>("openCheckout", { traceId: id, src: fromApp ? "windows" : "web", ...purpose });
     setOpened(r);
     if (r.status === "processing") {
       confirmStarted.current = Date.now();
       setStage("confirming");
     } else if (r.status === "opened" || r.status === "pending" || r.status === "failed") {
-      choose(r.renewable.windows + r.renewable.android > 0 ? "renew" : "add", r);
+      if (!r.courier && !r.cha) choose(r.renewable.windows + r.renewable.android > 0 ? "renew" : "add", r);
       setStage("choose");
     } else {
       applyStatus(r.status, r.reason);
     }
   };
+
+  /** Seats or courier. Each is its own payment, so the unpaid one is dropped and a new one opened. */
+  const switchTo = (next: boolean) =>
+    run(async () => {
+      setStage("loading"); // first, so the status check does not report the dropped payment
+      if (opened) {
+        // A payment that cannot be cancelled any more is left as it is; it times out by itself.
+        await api("cancelTransaction", { txId: opened.txId }).catch(() => {});
+        setOpened(null);
+      }
+      const id = crypto.randomUUID();
+      setTraceId(id);
+      setCourier(next);
+      setTyped("");
+      await openPayment(id, next);
+    });
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -270,17 +304,15 @@ export default function CheckoutFlow() {
     });
   };
 
-  const onPay = () =>
-    run(async () => {
-      if (!opened) return;
-      const order = await api<OrderReply>("createSeatOrder", { txId: opened.txId, windows, android, kind: mode === "renew" ? "renew" : "new" });
+  /** Opens the payment window for an order, then has the server confirm the payment. */
+  const payOrder = async (txId: string, order: OrderReply, description: string) => {
       const result = await payWithRazorpay({
         key: order.keyId,
         order_id: order.orderId,
         amount: order.amountPaise,
         currency: order.currency,
         name: site.name,
-        description: seatDescription(mode, windows, android),
+        description,
         prefill: { email: user.current?.email ?? undefined },
         theme: { color: "#023ca3" },
       });
@@ -289,12 +321,35 @@ export default function CheckoutFlow() {
       confirmStarted.current = Date.now();
       setStage("confirming");
       const r = await api<{ status: TxStatus }>("verifyPayment", {
-        txId: opened.txId,
+        txId,
         orderId: result.razorpay_order_id,
         paymentId: result.razorpay_payment_id,
         signature: result.razorpay_signature,
       });
       applyStatus(r.status, null);
+  };
+
+  const onPay = () =>
+    run(async () => {
+      if (!opened) return;
+      const order = await api<OrderReply>("createSeatOrder", { txId: opened.txId, windows, android, kind: mode === "renew" ? "renew" : "new" });
+      await payOrder(opened.txId, order, seatDescription(mode, windows, android));
+    });
+
+  const onPayCourier = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    void run(async () => {
+      if (!opened) return;
+      const order = await api<OrderReply>("createCourierOrder", { txId: opened.txId, amountPaise: Math.round(Number(typed) * 100) });
+      await payOrder(opened.txId, order, "Courier delivery");
+    });
+  };
+
+  const onPayCha = () =>
+    run(async () => {
+      if (!opened) return;
+      const order = await api<OrderReply>("createChaOrder", { txId: opened.txId });
+      await payOrder(opened.txId, order, `CHA fee, request ${opened.cha?.code}`);
     });
 
   const onCancel = () =>
@@ -319,6 +374,17 @@ export default function CheckoutFlow() {
       {error}
       {errorTrace && <span className={styles.ref}> Reference: {errorTrace}</span>}
     </p>
+  );
+
+  const purposeSwitch = canSwitch && (
+    <div className={styles.modes} role="group" aria-label="What to pay for">
+      <button type="button" aria-pressed={!courier} disabled={busy || !courier} onClick={() => switchTo(false)}>
+        Seats
+      </button>
+      <button type="button" aria-pressed={courier} disabled={busy || courier} onClick={() => switchTo(true)}>
+        Courier
+      </button>
+    </div>
   );
 
   if (stage === "signin") {
@@ -372,10 +438,11 @@ export default function CheckoutFlow() {
   if (stage === "loading") {
     return (
       <div className={styles.card} role="status">
+        {error && signedIn && purposeSwitch}
         <p className={styles.text}>{error ? "We could not get your checkout ready." : "Getting your checkout ready…"}</p>
         {errorBox}
         {error && signedIn && (
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(openPayment)}>
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => openPayment())}>
             Try again
           </button>
         )}
@@ -395,10 +462,91 @@ export default function CheckoutFlow() {
   }
 
   if (stage === "done" && outcome) {
-    return <Done outcome={outcome} renewed={mode === "renew"} reason={failReason} reference={opened?.txId ?? traceId} onRetry={() => setStage("choose")} onSignOut={onSignOut} />;
+    return <Done outcome={outcome} courier={courier} cha={cha !== null} renewed={mode === "renew"} reason={failReason} reference={opened?.txId ?? traceId} onRetry={() => setStage("choose")} onSignOut={onSignOut} />;
   }
 
   if (!opened) return null;
+
+  if (opened.cha) {
+    return (
+      <div className={styles.card}>
+        <h2 className={styles.title}>Pay the CHA fee</h2>
+        <p className={styles.text}>
+          For custom request <strong>{opened.cha.code}</strong>. Signed in as <strong>{opened.maskedEmail}</strong>.{" "}
+          <button type="button" className={styles.link} onClick={onSignOut}>
+            Not you?
+          </button>
+        </p>
+        <p className={styles.text}>After payment, you and the CHA you chose see each other&apos;s name, company, email, phone number and address in the app.</p>
+        <dl className={styles.summary}>
+          <div className={styles.total}>
+            <dt>Amount due</dt>
+            <dd>{inr(opened.cha.amountPaise)}</dd>
+          </div>
+        </dl>
+        {errorBox}
+        <button type="button" className="btn btn-primary" disabled={busy} onClick={onPayCha}>
+          {busy ? "Opening payment…" : `Pay ${inr(opened.cha.amountPaise)}`}
+        </button>
+        <div className={styles.links}>
+          <button type="button" className={styles.link} disabled={busy} onClick={onCancel}>
+            Cancel this payment
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (opened.courier) {
+    const { amountPaise, minPaise, maxPaise } = opened.courier;
+    return (
+      <form key="courier" className={styles.card} onSubmit={onPayCourier}>
+        {purposeSwitch}
+        <h2 className={styles.title}>Pay for your courier</h2>
+        <p className={styles.text}>
+          Signed in as <strong>{opened.maskedEmail}</strong>.{" "}
+          <button type="button" className={styles.link} onClick={onSignOut}>
+            Not you?
+          </button>
+        </p>
+        {amountPaise === null ? (
+          <>
+            <p className={styles.text}>Enter the amount we confirmed with you for this delivery.</p>
+            <label className={styles.field}>
+              Amount (₹)
+              <input
+                type="number"
+                inputMode="decimal"
+                min={minPaise / 100}
+                max={maxPaise / 100}
+                step="0.01"
+                required
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+              />
+            </label>
+          </>
+        ) : (
+          <dl className={styles.summary}>
+            <div className={styles.total}>
+              <dt>Amount due</dt>
+              <dd>{inr(amountPaise)}</dd>
+            </div>
+          </dl>
+        )}
+        {errorBox}
+        <button type="submit" className="btn btn-primary" disabled={busy}>
+          {busy ? "Opening payment…" : amountPaise === null ? "Pay" : `Pay ${inr(amountPaise)}`}
+        </button>
+        <div className={styles.links}>
+          <button type="button" className={styles.link} disabled={busy} onClick={onCancel}>
+            Cancel this payment
+          </button>
+        </div>
+      </form>
+    );
+  }
+
   const { prices, seatsLeft, minSeats, renewable } = opened;
   const q = quote(prices, windows, android);
   const addOn = minSeats.windows + minSeats.android === 0;
@@ -411,6 +559,7 @@ export default function CheckoutFlow() {
   const now = new Date();
   return (
     <div className={styles.card}>
+      {purposeSwitch}
       <h2 className={styles.title}>{renewing ? "Renew your seats" : "Choose your seats"}</h2>
       <p className={styles.text}>
         Signed in as <strong>{opened.maskedEmail}</strong>.{" "}
@@ -534,11 +683,32 @@ const messages: Record<Outcome, { title: string; text: string }> = {
   },
 };
 
-function Done(props: { outcome: Outcome; renewed: boolean; reason: string | null; reference: string; onRetry: () => void; onSignOut: () => void }) {
+/** Where a courier payment's result reads differently from a seat purchase's. */
+const courierMessages: Partial<Record<Outcome, { title: string; text: string }>> = {
+  success: { title: "Payment received", text: "Your courier payment is recorded. Thank you." },
+  cancelled: { title: "Payment cancelled", text: "Nothing was charged." },
+  expired: { title: "This payment timed out", text: "Nothing was charged. Please start again." },
+};
+
+/** The same for a CHA fee. */
+const chaMessages: Partial<Record<Outcome, { title: string; text: string }>> = {
+  success: { title: "Payment received", text: "Go back to the Pomario app and open your request to see your CHA's contact details." },
+  cancelled: { title: "Payment cancelled", text: "Nothing was charged." },
+  expired: { title: "This payment timed out", text: "Nothing was charged. Start again from your request in the app." },
+  needs_refund: {
+    title: "This offer could not be taken",
+    text: `Your payment was received but the offer was no longer available. We will refund you. Write to ${site.email} with the reference below if you do not hear from us.`,
+  },
+  refunded: { title: "This payment was refunded", text: "The money was returned." },
+};
+
+function Done(props: { outcome: Outcome; courier: boolean; cha: boolean; renewed: boolean; reason: string | null; reference: string; onRetry: () => void; onSignOut: () => void }) {
   const m =
-    props.outcome === "success" && props.renewed
+    (props.courier && courierMessages[props.outcome]) ||
+    (props.cha && chaMessages[props.outcome]) ||
+    (props.outcome === "success" && props.renewed
       ? { title: "Payment received", text: "Your seats are renewed. Go back to the Pomario app: it updates by itself." }
-      : messages[props.outcome];
+      : messages[props.outcome]);
   return (
     <div className={styles.card} role="status" aria-live="polite">
       <h2 className={styles.title}>{m.title}</h2>

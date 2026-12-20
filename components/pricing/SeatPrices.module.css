@@ -4,9 +4,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 960px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .slot {
@@ -17,31 +16,38 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 36px;
+  padding: clamp(24px, 3vw, 36px);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--card);
-  box-shadow: 0 24px 48px -32px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 30px 50px -36px rgba(6, 19, 47, 0.45);
+}
+
+.pair {
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--blue), var(--navy));
+  color: #fff;
 }
 
 .name {
-  font-size: 26px;
+  font-size: 24px;
 }
 
 .audience {
-  margin-top: 6px;
+  margin-top: 8px;
+  margin-bottom: 32px;
   color: var(--ink-2);
 }
 
 .price {
-  margin-top: 24px;
+  margin-top: auto;
   color: var(--ink-3);
 }
 
 .amount {
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-size: clamp(40px, 4.6vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -52,28 +58,38 @@
   color: var(--green);
 }
 
+.pair .audience,
+.pair .price {
+  color: #b7c6ea;
+}
+
+.pair .amount {
+  color: #fff;
+}
+
+.pair .limit {
+  color: var(--green-soft);
+}
+
 .buy {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 960px;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  font-size: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .note {
   color: var(--ink-2);
-  font-size: 16px;
 }
 
-@media (max-width: 720px) {
+/* Inside the pricing header overlap there is no need for extra space above. */
+:global(section) > :global(.container) > .wrap:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
   .grid {
     grid-template-columns: 1fr;
   }
-}
-
-.buy a {
-  align-self: flex-start;
 }

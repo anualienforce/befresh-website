@@ -1,0 +1,20 @@
+.section {
+  text-align: center;
+}
+
+.text {
+  max-width: 1000px;
+  font-size: clamp(28px, 4.4vw, 58px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.text span {
+  color: #cbd3e1;
+  transition: color 0.3s;
+}
+
+.text .lit {
+  color: var(--ink);
+}

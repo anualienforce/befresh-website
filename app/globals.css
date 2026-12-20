@@ -13,9 +13,10 @@
   --ink-2: #4b5563;
   --ink-3: #8a91a0;
   --line: #e2e8f0;
-  --radius: 6px;
-  --radius-lg: 10px;
-  --font-sans: var(--font-plex), "Segoe UI", system-ui, sans-serif;
+  --navy: #06132f;
+  --radius: 14px;
+  --radius-lg: 28px;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -28,7 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 96px;
 }
 
 /* Slide-in animations start off-screen; clip (unlike hidden) keeps the sticky header working. */
@@ -57,8 +58,9 @@ p {
 h1,
 h2 {
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 h3 {
@@ -84,7 +86,7 @@ img {
 }
 
 .container {
-  width: min(1160px, 100% - 40px);
+  width: min(1200px, 100% - 40px);
   margin-inline: auto;
 }
 
@@ -93,8 +95,30 @@ img {
 }
 
 .section-title {
-  font-size: clamp(30px, 4.2vw, 50px);
-  max-width: 20ch;
+  font-size: clamp(36px, 5.6vw, 76px);
+  max-width: 16ch;
+}
+
+/* A small rounded tag that names a section. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
 }
 
 .btn {
@@ -105,7 +129,7 @@ img {
   height: 48px;
   padding-inline: 24px;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   font: inherit;
   font-size: 15px;
   font-weight: 600;

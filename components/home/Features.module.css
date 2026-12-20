@@ -1,0 +1,96 @@
+.wrap {
+  padding-inline: 12px;
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(50% 40% at 90% 0%, rgba(2, 60, 163, 0.75), transparent 70%),
+    radial-gradient(40% 30% at 0% 100%, rgba(85, 137, 40, 0.3), transparent 70%),
+    var(--navy);
+  color: #fff;
+}
+
+.tag {
+  color: var(--green-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tile h3 {
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.tile p {
+  max-width: 44ch;
+  margin-top: 10px;
+  color: #a9b7d6;
+}
+
+.shot {
+  overflow: hidden;
+  margin-top: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tile p + .shot {
+  margin-top: 24px;
+}
+
+.billing {
+  grid-column: span 6;
+}
+
+.market,
+.cold {
+  grid-column: span 3;
+}
+
+.note {
+  grid-column: span 2;
+  min-height: 160px;
+}
+
+/* The widest tile puts its words beside the screenshot. */
+@media (min-width: 901px) {
+  .billing {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+  }
+
+  .billing h3 {
+    align-self: end;
+  }
+
+  .billing .shot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .market,
+  .cold,
+  .note {
+    grid-column: span 6;
+  }
+}

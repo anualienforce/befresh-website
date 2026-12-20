@@ -1,14 +1,12 @@
 .ticker {
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--card);
-  padding-block: 16px;
+  padding-bottom: clamp(56px, 8vw, 104px);
 }
 
 .track {
   display: flex;
   width: max-content;
-  animation: scroll 50s linear infinite;
+  animation: scroll 60s linear infinite;
 }
 
 .ticker:hover .track {
@@ -25,17 +23,21 @@
 .list li {
   display: flex;
   align-items: center;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
   white-space: nowrap;
-  color: var(--ink-2);
+  color: var(--blue);
 }
 
 .list li::after {
-  content: "/";
-  margin-inline: 28px;
-  color: var(--green);
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin-inline: 36px;
+  border-radius: 50%;
+  background: var(--green);
 }
 
 @keyframes scroll {

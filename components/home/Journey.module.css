@@ -1,0 +1,116 @@
+.section {
+  background: #fff;
+}
+
+/* Each card sticks a little lower than the one before, so they pile up. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 56px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  min-height: 540px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: 0 -20px 40px -30px rgba(6, 19, 47, 0.3);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 8px 24px 28px;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--green);
+}
+
+.title {
+  margin-top: 16px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  letter-spacing: -0.035em;
+}
+
+.text {
+  margin-top: 18px;
+  color: var(--ink-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--blue-tint);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: linear-gradient(140deg, var(--blue), var(--navy));
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0.4;
+  mix-blend-mode: luminosity;
+}
+
+.devices {
+  position: relative;
+  width: 80%;
+  padding-block: 40px;
+}
+
+.phone {
+  position: absolute;
+  right: -7%;
+  bottom: 16px;
+  width: 24%;
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+  .card {
+    position: sticky;
+    top: calc(96px + var(--i) * 14px);
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .copy {
+    padding: 16px 12px 0;
+  }
+
+  .visual {
+    min-height: 260px;
+  }
+}

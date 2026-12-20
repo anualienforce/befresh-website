@@ -14,7 +14,7 @@ export default function Navbar() {
 
   return (
     <header className={styles.header}>
-      <div className={`container ${styles.bar}`}>
+      <div className={styles.bar}>
         <Link href="/" className={styles.brand} onClick={close}>
           <Image src="/logo.jpeg" alt="" width={36} height={36} priority />
           <span>{site.name}</span>
@@ -33,8 +33,8 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link href="/pricing" className={`btn btn-primary ${styles.buy}`}>
-          Buy now
+        <Link href="/#get" className={`btn btn-primary ${styles.buy}`}>
+          Get the app
         </Link>
 
         <button
@@ -55,8 +55,8 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/pricing" className="btn btn-primary" onClick={close}>
-            Buy now
+          <Link href="/#get" className="btn btn-primary" onClick={close}>
+            Get the app
           </Link>
         </nav>
       )}

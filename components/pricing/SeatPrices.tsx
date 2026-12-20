@@ -55,13 +55,19 @@ export default function SeatPrices({ buy = false }: { buy?: boolean }) {
             <p className={`mono ${styles.limit}`}>{prices ? `Up to ${prices.maxAndroidSeats} seats` : " "}</p>
           </article>
         </Reveal>
+        <Reveal delay={320} className={styles.slot}>
+          <article className={`${styles.card} ${styles.pair}`}>
+            <h3 className={styles.name}>Desk and phone</h3>
+            <p className={styles.audience}>One Windows seat and one Android seat together.</p>
+            <p className={styles.price}>
+              <span className={styles.amount}>{start ? inr(start.totalPaise) : "…"}</span> / {years}
+            </p>
+            <p className={`mono ${styles.limit}`}>Add more seats up to the limits</p>
+          </article>
+        </Reveal>
       </div>
 
       <div className={styles.buy}>
-        <p>
-          <strong>{start ? inr(start.totalPaise) : "…"}</strong> buys one Windows seat and one Android seat for a year.
-          Extra seats can be added up to the limits above.
-        </p>
         {buy && (
           <Link href="/checkout" className="btn btn-primary">
             Buy now
