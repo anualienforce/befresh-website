@@ -1,11 +1,9 @@
-/* The tall section is the scroll distance; the panel stays in view while it passes. */
+/* The panel fills the screen and plays by itself. */
 .section {
-  height: 760vh;
+  height: auto;
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
   height: 100vh;
   padding: 88px 12px 12px;
 }

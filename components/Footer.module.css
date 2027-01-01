@@ -45,7 +45,7 @@
 
 .wordmark {
   margin-top: 48px;
-  font-size: clamp(72px, 23vw, 320px);
+  font-size: clamp(62px, 19.8vw, 275px);
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.07em;

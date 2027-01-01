@@ -33,7 +33,7 @@
 }
 
 .tile h3 {
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: clamp(17px, 1.7vw, 24px);
 }
 
 .tile p {

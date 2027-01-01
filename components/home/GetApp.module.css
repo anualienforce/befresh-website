@@ -15,7 +15,7 @@
 .title {
   max-width: 14ch;
   margin-inline: auto;
-  font-size: clamp(40px, 7vw, 96px);
+  font-size: clamp(34px, 6vw, 83px);
 }
 
 .text {

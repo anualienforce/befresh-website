@@ -23,7 +23,7 @@
 }
 
 .card h3 {
-  font-size: clamp(24px, 2.6vw, 34px);
+  font-size: clamp(21px, 2.2vw, 29px);
 }
 
 .card > p {

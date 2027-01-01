@@ -43,7 +43,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -95,7 +95,7 @@ img {
 }
 
 .section-title {
-  font-size: clamp(36px, 5.6vw, 76px);
+  font-size: clamp(31px, 4.8vw, 65px);
   max-width: 16ch;
 }
 

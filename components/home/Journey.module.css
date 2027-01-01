@@ -37,7 +37,7 @@
 
 .title {
   margin-top: 16px;
-  font-size: clamp(28px, 3.2vw, 44px);
+  font-size: clamp(24px, 2.8vw, 38px);
   letter-spacing: -0.035em;
 }
 

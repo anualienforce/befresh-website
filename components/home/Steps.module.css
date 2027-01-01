@@ -16,7 +16,7 @@
 .step span {
   display: block;
   margin-bottom: 40px;
-  font-size: clamp(56px, 7vw, 96px);
+  font-size: clamp(48px, 6vw, 83px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.06em;

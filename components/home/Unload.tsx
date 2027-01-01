@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { scrollProgress } from "./scrollProgress";
 import styles from "./Unload.module.css";
 
 // `at` is the point in the animation where the step begins.
@@ -14,7 +13,10 @@ const steps = [
   { at: 0.89, stage: "Billing", help: "Bill it, and track the money.", tool: "Sale bills and ledgers", text: "See what is paid and what is still outstanding." },
 ] as const;
 
-/* Scroll position to animation position. The flat stretches hold the scene still on each step. */
+/** How long the whole trip takes to play. */
+const PLAY_MS = 32000;
+
+/* Time (0 to 1) to animation position. The flat stretches hold the scene still on each step. */
 const timeline = [
   [0, 0], [0.07, 0.165], [0.14, 0.165], [0.23, 0.33], [0.3, 0.33], [0.42, 0.57], [0.5, 0.57],
   [0.59, 0.7], [0.65, 0.7], [0.74, 0.86], [0.81, 0.86], [0.9, 1], [1, 1],
@@ -28,7 +30,7 @@ function sceneAt(scroll: number) {
   return p0 + ((scroll - s0) / (s1 - s0)) * (p1 - p0);
 }
 
-/** The trip from ship to bill in 3D, played by scrolling, showing where the app helps. */
+/** The trip from ship to bill in 3D, plays by itself, showing where the app helps. */
 export default function Unload() {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -53,11 +55,16 @@ export default function Unload() {
           const { createContainerScene } = await import("./scene/containerScene");
           if (stopped) return;
           const view = createContainerScene(element);
-          const goal = () => (still ? 0.57 : sceneAt(scrollProgress(root)));
+          // Plays by itself once the section is on screen, then rests on the last step.
+          let played = 0;
+          let last = 0;
+          const goal = () => (still ? 0.57 : sceneAt(played));
           let shown = goal();
           let frame = 0;
 
           const draw = (now = performance.now()) => {
+            played = Math.min(played + (now - last) / PLAY_MS, 1);
+            last = now;
             const target = goal();
             shown += (target - shown) * 0.12;
             if (Math.abs(target - shown) < 0.001) shown = target;
@@ -74,10 +81,16 @@ export default function Unload() {
           const size = new ResizeObserver(() => view.resize(element.clientWidth, element.clientHeight));
           size.observe(element);
           // Frames are only drawn while the section is on screen.
-          const visible = new IntersectionObserver(([e]) => {
-            cancelAnimationFrame(frame);
-            if (e.isIntersecting) frame = requestAnimationFrame(draw);
-          });
+          const visible = new IntersectionObserver(
+            ([e]) => {
+              cancelAnimationFrame(frame);
+              if (!e.isIntersecting) return;
+              if (played >= 1) played = 0;
+              last = performance.now();
+              frame = requestAnimationFrame(draw);
+            },
+            { threshold: 0.4 },
+          );
           visible.observe(root);
 
           cleanup = () => {
